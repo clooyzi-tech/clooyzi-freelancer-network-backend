@@ -10,9 +10,10 @@ const app = express();
 // Middleware
 app.use(cors({
   origin: [
-    "http://localhost:5000",
-    "https://clooyzi-tech-b2b.vercel.app/"
+    "http://localhost:3000",
+    "https://clooyzi-tech-b2b.vercel.app"
   ],
+  methods: ["GET", "POST", "PUT", "DELETE"],
   credentials: true
 }));
 
