@@ -8,7 +8,14 @@ dotenv.config();
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:5000",
+    "https://clooyzi-tech-b2b.vercel.app/"
+  ],
+  credentials: true
+}));
+
 app.use(express.json());
 
 // Routes
@@ -19,11 +26,11 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/partners', partnerRoutes);
 
 app.get("/", (req, res) => {
-  res.send("Hello World!");
+  res.send("Backend Running Successfully");
 })
 
 // MongoDB connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/clooyzi_db')
+mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('MongoDB Connected successfully'))
   .catch(err => console.error('MongoDB connection error:', err));
 
